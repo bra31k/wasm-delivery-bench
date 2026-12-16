@@ -1,0 +1,74 @@
+[
+  {
+    "module": "ffmpeg",
+    "codec": "gzip -6",
+    "raw": 32232419,
+    "size": 10287551,
+    "ratio": 0.31916782293007545,
+    "compressMs": 567.230578,
+    "decompressMs": 78.173311
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "gzip -9",
+    "raw": 32232419,
+    "size": 10257774,
+    "ratio": 0.3182440014818621,
+    "compressMs": 815.844813,
+    "decompressMs": 76.821141
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "Brotli 4",
+    "raw": 32232419,
+    "size": 9289992,
+    "ratio": 0.2882188891873117,
+    "compressMs": 383.912757,
+    "decompressMs": 76.405857
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "Brotli 6",
+    "raw": 32232419,
+    "size": 8496193,
+    "ratio": 0.2635915411747409,
+    "compressMs": 1179.379155,
+    "decompressMs": 78.731661
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "Brotli 9",
+    "raw": 32232419,
+    "size": 8367469,
+    "ratio": 0.2595979222037291,
+    "compressMs": 4173.232997,
+    "decompressMs": 79.366621
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "Brotli 11",
+    "raw": 32232419,
+    "size": 7280521,
+    "ratio": 0.22587572468575814,
+    "compressMs": 71268.949897,
+    "decompressMs": 106.557206
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "zstd 3",
+    "raw": 32232419,
+    "size": 9550951,
+    "ratio": 0.2963150547279743,
+    "compressMs": 153.177212,
+    "decompressMs": 45.388958
+  },
+  {
+    "module": "ffmpeg",
+    "codec": "zstd 19",
+    "raw": 32232419,
+    "size": 7813751,
+    "ratio": 0.2424190067769968,
+    "compressMs": 14454.72182,
+    "decompressMs": 58.020127
+  }
+]

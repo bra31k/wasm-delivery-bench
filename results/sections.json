@@ -1,0 +1,12 @@
+[
+  {
+    "id": "ffmpeg",
+    "label": "ffmpeg core",
+    "pkg": "@ffmpeg/core@0.12.10",
+    "total": 32232419,
+    "code": 27004625,
+    "data": 5161787,
+    "name": 0,
+    "other": 65963
+  }
+]

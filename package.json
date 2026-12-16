@@ -1,0 +1,23 @@
+{
+  "name": "wasm-delivery-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic benchmarks for delivering WebAssembly modules: size, compression, caching headers and load order (preload/prefetch).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "prepare-site": "node scripts/prepare-site.mjs",
+    "bench:sections": "node scripts/sections.mjs",
+    "bench:compress": "node scripts/compress.mjs",
+    "bench:load": "node scripts/load.mjs",
+    "serve": "node server/server.mjs",
+    "bench": "npm run prepare-site && npm run bench:sections && npm run bench:compress && npm run bench:load"
+  },
+  "devDependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "playwright": "1.66.0"
+  }
+}

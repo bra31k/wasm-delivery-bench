@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Funnel page with prefetch</title>
+    <link rel="icon" href="data:,">
+    <!-- A page earlier in the user funnel: low-priority prefetch into the HTTP cache. -->
+    <link rel="prefetch" href="./module.wasm" crossorigin>
+  </head>
+  <body>
+    <a id="next" href="./late.html">Open the page with the module</a>
+  </body>
+</html>

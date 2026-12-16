@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Preload</title>
+    <link rel="icon" href="data:,">
+    <!-- as="fetch" + crossorigin must match the fetch() in glue.js, otherwise the module may be downloaded twice. -->
+    <link rel="preload" href="./module.wasm" as="fetch" crossorigin>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>Preload on the page where the module is used</body>
+</html>
