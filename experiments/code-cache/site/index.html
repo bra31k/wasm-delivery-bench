@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Code cache</title>
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <script src="./sql-wasm-browser.js"></script>
+    <script>
+      (async () => {
+        performance.mark('init-start');
+        const SQL = await initSqlJs({ locateFile: (f) => './' + f });
+        performance.mark('init-done');
+        // Enough work for V8 to tier hot functions up to TurboFan.
+        const db = new SQL.Database();
+        db.run('CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT, v REAL)');
+        const insert = db.prepare('INSERT INTO t (name, v) VALUES (?, ?)');
+        db.run('BEGIN');
+        for (let i = 0; i < 50000; i++) insert.run(['row' + i, Math.random()]);
+        db.run('COMMIT');
+        insert.free();
+        for (let i = 0; i < 20; i++) db.exec('SELECT name, AVG(v) FROM t GROUP BY id % 100 ORDER BY 2 DESC LIMIT 5');
+        performance.mark('work-done');
+      })();
+    </script>
+  </body>
+</html>

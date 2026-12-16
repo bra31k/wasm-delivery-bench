@@ -1,3 +1,4 @@
 node_modules/
 site/module.wasm*
 site/app.js
+experiments/code-cache/site/sql-wasm-browser.*

@@ -14,10 +14,13 @@
     "bench:compress": "node scripts/compress.mjs",
     "bench:load": "node scripts/load.mjs",
     "serve": "node server/server.mjs",
-    "bench": "npm run prepare-site && npm run bench:sections && npm run bench:compress && npm run bench:load"
+    "bench": "npm run prepare-site && npm run bench:sections && npm run bench:compress && npm run bench:load",
+    "exp:code-cache": "node experiments/code-cache/run.mjs",
+    "exp:prefetch": "npm run prepare-site && node experiments/prefetch/run.mjs"
   },
   "devDependencies": {
     "@ffmpeg/core": "0.12.10",
-    "playwright": "1.66.0"
+    "playwright": "1.66.0",
+    "sql.js": "^1.17.0"
   }
 }

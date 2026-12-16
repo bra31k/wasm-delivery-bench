@@ -58,6 +58,30 @@ Loading, ms from navigation start of the page with the module:
 
 With preload there is one request for the module, not two. Prefetch helps only if it finishes before the user navigates: with a 3 s wait the module was downloaded again.
 
+## Experiments
+
+`npm run exp:code-cache` — does the V8 compiled-code cache work with different `Cache-Control` on the `.wasm`? Module: `sql.js@1.17.0` (its glue uses `instantiateStreaming`). Visit 1 runs a workload so hot functions reach TurboFan, then waits 8 s; visit 2 reloads in the same profile. A cache hit is the `v8.wasm.moduleCacheHit` trace event. 3 runs each:
+
+| `.wasm` served with | Code cache hit on visit 2 |
+|---|---|
+| `max-age=31536000, immutable` | yes |
+| `no-cache` (revalidated, 304) | yes |
+| `no-store` | no |
+| `immutable`, DevTools "Disable cache" on visit 2 | no |
+
+On this 0.69 MB module the hit doesn't change start-up time noticeably (lazy compilation makes start-up cheap either way).
+
+`npm run exp:prefetch` — what happens to an unfinished prefetch when the user leaves the page? The server itself limits bandwidth to 20 Mbit/s (no network emulation); the module is 7.28 MB with Brotli:
+
+| Time on the funnel page | Module from cache on the next page | Module ready after navigation, ms | Server log |
+|---|---|---|---|
+| 1 s | no | 3115 | prefetch aborted at 2.69 MB, then a full 7.28 MB fetch |
+| 2 s | no | 3131 | prefetch aborted at 5.18 MB, then a full 7.28 MB fetch |
+| 4 s | yes | 398 | prefetch completed |
+| 6 s | yes | 358 | prefetch completed |
+
+An unfinished prefetch is cancelled on navigation and the downloaded part is not reused.
+
 ## Limitations
 
 - Synthetic page; the module is compiled but not run, so the V8 code cache is not exercised.
