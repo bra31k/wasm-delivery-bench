@@ -83,14 +83,14 @@ On this 0.69 MB module the hit doesn't change start-up time noticeably (lazy com
 
 With a matching preload on visit 2 there is no `v8.wasm.compileDigestForConsume` / `moduleCacheHit`: the code cache is written but not read. A preload without `crossorigin` doesn't match the `fetch()`, so the module goes through the HTTP cache as usual.
 
-`node experiments/preload-code-cache/workarounds.mjs` — starting the request early without a preload (same variant on both visits, 3 runs each):
+`node experiments/preload-code-cache/workarounds.mjs` — starting the request early without a preload (same variant on both visits; `ONLY=<variant>` runs one):
 
 | Variant | Code cache hit on visit 2 |
 |---|---|
-| no preload | 3 of 3 |
-| `fetch()` in `<head>`, Response passed to `instantiateStreaming` via `Module.instantiateWasm` | 3 of 3 |
-| `compileStreaming()` in `<head>`, Module instantiated later | 3 of 3 |
-| preload as an HTTP `Link` header | 0 of 3 |
+| no preload | 4 of 4 |
+| `fetch()` in `<head>`, Response passed to `instantiateStreaming` via `Module.instantiateWasm` | 9 of 9 |
+| `compileStreaming()` in `<head>`, Module instantiated later | 9 of 9 |
+| preload as an HTTP `Link` header | 1 of 12 |
 
 `npm run exp:prefetch` — what happens to an unfinished prefetch when the user leaves the page? The server itself limits bandwidth to 20 Mbit/s (no network emulation); the module is 7.28 MB with Brotli:
 

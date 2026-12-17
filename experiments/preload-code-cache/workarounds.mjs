@@ -49,7 +49,7 @@ async function visit(page, cdp) {
   const d = new Promise((r) => cdp.once('Tracing.tracingComplete', r)); await cdp.send('Tracing.end'); await d; cdp.off('Tracing.dataCollected', on);
   return { ev: [...new Set(ev)], t };
 }
-for (const name of Object.keys(V)) for (let i = 0; i < RUNS; i++) {
+for (const name of Object.keys(V).filter((n) => !process.env.ONLY || n === process.env.ONLY)) for (let i = 0; i < RUNS; i++) {
   variant = name; wasmReq = 0;
   const dir = mkdtempSync(join(tmpdir(), 'early-'));
   const ctx = await chromium.launchPersistentContext(dir, LAUNCH);
