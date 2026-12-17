@@ -1,5 +1,6 @@
 // Loads the synthetic site in Chromium with network throttling and collects Resource Timing.
-// Scenarios: late discovery, preload, prefetch on a previous page, repeat visit.
+// Scenarios: late discovery, preload, early fetch(), prefetch on a previous page, repeat visit.
+// SCENARIOS=late,early runs only the listed ones.
 import { writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -80,6 +81,14 @@ const scenarios = {
     await context.close();
     return { ...data, wasm };
   },
+  // fetch() in <head>, the Response is passed to compileStreaming (no preload).
+  early: async () => {
+    const { context, page, wasm } = await newPage();
+    await page.goto(`${BASE}/early.html`);
+    const data = await collect(page);
+    await context.close();
+    return { ...data, wasm };
+  },
   // <link rel="prefetch"> on a previous page, then the user opens the page with the module.
   prefetch: async () => {
     const { context, page, wasm } = await newPage();
@@ -113,7 +122,8 @@ console.log(`Chromium ${browserVersion}, latency ${NETWORK.latency} ms, ${proces
 console.log('| Scenario | Module request starts, ms | Module downloaded, ms | Module compiled, ms | Module bytes over the network | Requests for .wasm in the scenario |');
 console.log('|---|---|---|---|---|---|');
 mkdirSync('results', { recursive: true });
-for (const [name, run] of Object.entries(scenarios)) {
+const ONLY = process.env.SCENARIOS ? process.env.SCENARIOS.split(',') : null;
+for (const [name, run] of Object.entries(scenarios).filter(([n]) => !ONLY || ONLY.includes(n))) {
   const runs = [];
   for (let i = 0; i < RUNS; i++) runs.push(await run());
   const mod = (r) => r.resources.find((x) => x.name === 'module.wasm');
@@ -131,7 +141,7 @@ for (const [name, run] of Object.entries(scenarios)) {
   const medianRun = [...runs].sort((a, b) => a.marks['wasm-compiled'] - b.marks['wasm-compiled'])[Math.floor(runs.length / 2)];
   writeFileSync(`results/waterfall-${name}.svg`, waterfallSvg(medianRun, `${name}: median of ${RUNS} runs`));
 }
-writeFileSync('results/load.json', JSON.stringify(results, null, 2));
+writeFileSync(ONLY ? `results/load-${ONLY.join('-')}.json` : 'results/load.json', JSON.stringify(results, null, 2));
 server.close();
 for (const dir of profiles) {
   try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {}

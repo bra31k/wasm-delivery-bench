@@ -18,7 +18,7 @@ npm run bench
 |---|---|
 | `bench:sections` | Code, data and function-name sections of the `.wasm` |
 | `bench:compress` | gzip, Brotli, zstd: size, compression and decompression time |
-| `bench:load` | Load order in Chromium: no preload, preload, prefetch on a previous page, repeat visit |
+| `bench:load` | Load order in Chromium: no preload, preload, early `fetch()`, prefetch on a previous page, repeat visit (`SCENARIOS=` to pick) |
 | `serve` | Serves the page at `http://127.0.0.1:8080` for DevTools |
 
 Results go to `results/`.
@@ -30,6 +30,7 @@ late.html → app.js (~400 KB, ~150 ms of work) → import('./glue.js') → comp
 ```
 
 - `preload.html`: same page with `<link rel="preload" as="fetch" crossorigin>`.
+- `early.html`: same page with `fetch()` in `<head>`; `glue.js` passes that Response to `compileStreaming`.
 - `funnel.html`: previous page with `<link rel="prefetch">`, waits 6 s, then opens `late.html`.
 - Server: precompressed `.br` (Brotli 11) and `.gz` (gzip -9) picked by `Accept-Encoding`, `Content-Type: application/wasm`, `Vary: Accept-Encoding`, `Cache-Control: public, max-age=31536000, immutable`. HTML and JS are `no-store`.
 - Network: Chromium emulation, 40 ms latency, 20 Mbit/s down. 5 runs per scenario, median. Fresh browser profile per run.
@@ -55,6 +56,8 @@ Loading, ms from navigation start of the page with the module:
 | Preload | 55 | 3798 | 7.28 MB |
 | Prefetch on a previous page | 478 | 717 | 0 |
 | Repeat visit | 467 | 652 | 0 |
+
+Separate run on 17 Dec, `SCENARIOS=late,preload,early`: request starts at 507 / 62 / 69 ms, compiled at 4614 / 4329 / 4349 ms (no preload / preload / early `fetch()`).
 
 With preload there is one request for the module, not two. Prefetch helps only if it finishes before the user navigates: with a 3 s wait the module was downloaded again.
 
@@ -91,6 +94,13 @@ With a matching preload on visit 2 there is no `v8.wasm.compileDigestForConsume`
 | `fetch()` in `<head>`, Response passed to `instantiateStreaming` via `Module.instantiateWasm` | 9 of 9 |
 | `compileStreaming()` in `<head>`, Module instantiated later | 9 of 9 |
 | preload as an HTTP `Link` header | 1 of 12 |
+
+`node experiments/preload-code-cache/prefetch.mjs` — funnel page (3 s) → page with the module, twice in the same profile:
+
+| Funnel page | Code cache hit on the second visit |
+|---|---|
+| no prefetch | 4 of 4 |
+| `<link rel="prefetch" crossorigin>` | 4 of 4 |
 
 `npm run exp:prefetch` — what happens to an unfinished prefetch when the user leaves the page? The server itself limits bandwidth to 20 Mbit/s (no network emulation); the module is 7.28 MB with Brotli:
 

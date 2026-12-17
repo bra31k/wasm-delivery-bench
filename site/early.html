@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Early fetch</title>
+    <link rel="icon" href="data:,">
+    <!-- Starts the request while the head is parsed; glue.js passes this Response to compileStreaming. -->
+    <script>
+      window.wasmResponse = fetch('./module.wasm', { credentials: 'same-origin' });
+    </script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>Early fetch() instead of preload</body>
+</html>
