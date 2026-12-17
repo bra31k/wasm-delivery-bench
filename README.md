@@ -71,6 +71,18 @@ With preload there is one request for the module, not two. Prefetch helps only i
 
 On this 0.69 MB module the hit doesn't change start-up time noticeably (lazy compilation makes start-up cheap either way).
 
+`npm run exp:preload-code-cache` — same page and workload, with `<link rel="preload" as="fetch">` for the `.wasm` on visit 1, visit 2 or both (`immutable` caching):
+
+| Visit 1 | Visit 2 | Code cache hit on visit 2 |
+|---|---|---|
+| no preload | no preload | 2 of 2 |
+| preload | preload | 0 of 8 |
+| preload | no preload | 2 of 2 |
+| no preload | preload | 1 of 8 |
+| preload without `crossorigin` | preload without `crossorigin` | 2 of 2 |
+
+With a matching preload on visit 2 there is no `v8.wasm.compileDigestForConsume` / `moduleCacheHit`: the code cache is written but not read. A preload without `crossorigin` doesn't match the `fetch()`, so the module goes through the HTTP cache as usual.
+
 `npm run exp:prefetch` — what happens to an unfinished prefetch when the user leaves the page? The server itself limits bandwidth to 20 Mbit/s (no network emulation); the module is 7.28 MB with Brotli:
 
 | Time on the funnel page | Module from cache on the next page | Module ready after navigation, ms | Server log |
