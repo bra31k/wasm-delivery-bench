@@ -1,0 +1,843 @@
+{
+  "date": "2026-12-17T17:51:56.965Z",
+  "browser": "158.0.8127.107",
+  "network": {
+    "latency": 40,
+    "downloadThroughput": 2500000,
+    "uploadThroughput": 625000
+  },
+  "runs": 5,
+  "scenarios": {
+    "late": {
+      "summary": {
+        "moduleStart": 507.3999999999942,
+        "moduleEnd": 4585.5,
+        "compiled": 4614.100000000006,
+        "transferSize": 7280821,
+        "wasmRequests": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "page": "late.html",
+          "nav": {
+            "name": "late.html",
+            "start": 0,
+            "requestStart": 10.5,
+            "responseStart": 51.10000000000582,
+            "end": 57
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 85.40000000002328,
+              "requestStart": 98.70000000001164,
+              "responseStart": 138.80000000001746,
+              "end": 310.30000000001746,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 483.9000000000233,
+              "requestStart": 493.30000000001746,
+              "responseStart": 533.4000000000233,
+              "end": 538.3000000000175,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            },
+            {
+              "name": "module.wasm",
+              "start": 540.1000000000058,
+              "requestStart": 541.8000000000175,
+              "responseStart": 1212.3000000000175,
+              "end": 5269.5,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            }
+          ],
+          "marks": {
+            "app-exec-start": 331.30000000001746,
+            "app-exec-end": 482.4000000000233,
+            "glue-exec": 539.4000000000233,
+            "wasm-compiled": 5292.900000000023
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "late.html",
+          "nav": {
+            "name": "late.html",
+            "start": 0,
+            "requestStart": 15.200000000011642,
+            "responseStart": 55.60000000000582,
+            "end": 59.29999999998836
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 71.39999999999418,
+              "requestStart": 84.70000000001164,
+              "responseStart": 124.79999999998836,
+              "end": 294.3999999999942,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 455.6000000000058,
+              "requestStart": 462.20000000001164,
+              "responseStart": 502.5,
+              "end": 505.8999999999942,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            },
+            {
+              "name": "module.wasm",
+              "start": 507.3999999999942,
+              "requestStart": 509.1000000000058,
+              "responseStart": 549.2000000000116,
+              "end": 4585.5,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            }
+          ],
+          "marks": {
+            "app-exec-start": 304.79999999998836,
+            "app-exec-end": 454.8999999999942,
+            "glue-exec": 507,
+            "wasm-compiled": 4614.100000000006
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "late.html",
+          "nav": {
+            "name": "late.html",
+            "start": 0,
+            "requestStart": 7.600000000005821,
+            "responseStart": 47.80000000001746,
+            "end": 51.10000000000582
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 60.70000000001164,
+              "requestStart": 76.90000000002328,
+              "responseStart": 117.10000000000582,
+              "end": 287.6000000000058,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 447.1000000000058,
+              "requestStart": 454.5,
+              "responseStart": 494.6000000000058,
+              "end": 498.70000000001164,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            },
+            {
+              "name": "module.wasm",
+              "start": 501.20000000001164,
+              "requestStart": 502.5,
+              "responseStart": 543.2000000000116,
+              "end": 4540.700000000012,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            }
+          ],
+          "marks": {
+            "app-exec-start": 296.20000000001164,
+            "app-exec-end": 446.30000000001746,
+            "glue-exec": 500.9000000000233,
+            "wasm-compiled": 4561.900000000023
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "late.html",
+          "nav": {
+            "name": "late.html",
+            "start": 0,
+            "requestStart": 5.399999999994179,
+            "responseStart": 46.19999999998254,
+            "end": 51.19999999998254
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 59.09999999997672,
+              "requestStart": 71.79999999998836,
+              "responseStart": 111.89999999999418,
+              "end": 284.19999999998254,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 446.5999999999767,
+              "requestStart": 457.8999999999942,
+              "responseStart": 498,
+              "end": 501.5999999999767,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            },
+            {
+              "name": "module.wasm",
+              "start": 504.3999999999942,
+              "requestStart": 505.79999999998836,
+              "responseStart": 546.1999999999825,
+              "end": 4610.6999999999825,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            }
+          ],
+          "marks": {
+            "app-exec-start": 295.79999999998836,
+            "app-exec-end": 446.0999999999767,
+            "glue-exec": 504,
+            "wasm-compiled": 4636.599999999977
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "late.html",
+          "nav": {
+            "name": "late.html",
+            "start": 0,
+            "requestStart": 5.7000000000116415,
+            "responseStart": 45.89999999999418,
+            "end": 48.89999999999418
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 67.39999999999418,
+              "requestStart": 75.60000000000582,
+              "responseStart": 116,
+              "end": 290.29999999998836,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 451.70000000001164,
+              "requestStart": 461.5,
+              "responseStart": 503,
+              "end": 507,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            },
+            {
+              "name": "module.wasm",
+              "start": 509.1000000000058,
+              "requestStart": 510.5,
+              "responseStart": 550.5,
+              "end": 4548.399999999994,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            }
+          ],
+          "marks": {
+            "app-exec-start": 301.20000000001164,
+            "app-exec-end": 451.20000000001164,
+            "glue-exec": 508.79999999998836,
+            "wasm-compiled": 4575.600000000006
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        }
+      ]
+    },
+    "preload": {
+      "summary": {
+        "moduleStart": 61.5,
+        "moduleEnd": 4303.100000000006,
+        "compiled": 4328.799999999988,
+        "transferSize": 7280821,
+        "wasmRequests": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "page": "preload.html",
+          "nav": {
+            "name": "preload.html",
+            "start": 0,
+            "requestStart": 5.2000000000116415,
+            "responseStart": 47.30000000001746,
+            "end": 50.39999999999418
+          },
+          "resources": [
+            {
+              "name": "module.wasm",
+              "start": 58.80000000001746,
+              "requestStart": 59.39999999999418,
+              "responseStart": 99.5,
+              "end": 4266.600000000006,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "app.js",
+              "start": 59.70000000001164,
+              "requestStart": 78.5,
+              "responseStart": 119.70000000001164,
+              "end": 474.3999999999942,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 644.1000000000058,
+              "requestStart": 650.3000000000175,
+              "responseStart": 690.3000000000175,
+              "end": 692.5,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 493.5,
+            "app-exec-end": 643.6000000000058,
+            "glue-exec": 694.6000000000058,
+            "wasm-compiled": 4293.399999999994
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "preload.html",
+          "nav": {
+            "name": "preload.html",
+            "start": 0,
+            "requestStart": 6.2000000000116415,
+            "responseStart": 46.20000000001164,
+            "end": 48.39999999999418
+          },
+          "resources": [
+            {
+              "name": "module.wasm",
+              "start": 60.89999999999418,
+              "requestStart": 78,
+              "responseStart": 118.10000000000582,
+              "end": 4350.600000000006,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "app.js",
+              "start": 62.39999999999418,
+              "requestStart": 78.39999999999418,
+              "responseStart": 118.5,
+              "end": 475.70000000001164,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 643.8000000000175,
+              "requestStart": 653.3000000000175,
+              "responseStart": 693.3000000000175,
+              "end": 697.3000000000175,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 493.20000000001164,
+            "app-exec-end": 643.3000000000175,
+            "glue-exec": 698.6000000000058,
+            "wasm-compiled": 4375.700000000012
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "preload.html",
+          "nav": {
+            "name": "preload.html",
+            "start": 0,
+            "requestStart": 6.5,
+            "responseStart": 48.29999999998836,
+            "end": 53
+          },
+          "resources": [
+            {
+              "name": "module.wasm",
+              "start": 61.5,
+              "requestStart": 62.79999999998836,
+              "responseStart": 102.79999999998836,
+              "end": 4303.100000000006,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "app.js",
+              "start": 63.29999999998836,
+              "requestStart": 75.20000000001164,
+              "responseStart": 115.29999999998836,
+              "end": 478.1000000000058,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 641.1000000000058,
+              "requestStart": 643.2999999999884,
+              "responseStart": 684.7000000000116,
+              "end": 686.6000000000058,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 490.20000000001164,
+            "app-exec-end": 640.2999999999884,
+            "glue-exec": 688.2999999999884,
+            "wasm-compiled": 4328.799999999988
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "preload.html",
+          "nav": {
+            "name": "preload.html",
+            "start": 0,
+            "requestStart": 6.5,
+            "responseStart": 46.59999999997672,
+            "end": 50.5
+          },
+          "resources": [
+            {
+              "name": "module.wasm",
+              "start": 62.59999999997672,
+              "requestStart": 71,
+              "responseStart": 111.09999999997672,
+              "end": 4458.1999999999825,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "app.js",
+              "start": 62.89999999999418,
+              "requestStart": 71.59999999997672,
+              "responseStart": 113.5,
+              "end": 476.3999999999942,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 641,
+              "requestStart": 649.6999999999825,
+              "responseStart": 690.3999999999942,
+              "end": 692.6999999999825,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 490.19999999998254,
+            "app-exec-end": 640.1999999999825,
+            "glue-exec": 694.2999999999884,
+            "wasm-compiled": 4488
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "preload.html",
+          "nav": {
+            "name": "preload.html",
+            "start": 0,
+            "requestStart": 6.400000000023283,
+            "responseStart": 47.30000000001746,
+            "end": 51.90000000002328
+          },
+          "resources": [
+            {
+              "name": "module.wasm",
+              "start": 63.5,
+              "requestStart": 64.80000000001746,
+              "responseStart": 104.90000000002328,
+              "end": 4277.700000000012,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "app.js",
+              "start": 65.20000000001164,
+              "requestStart": 85.5,
+              "responseStart": 127.30000000001746,
+              "end": 491.9000000000233,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "glue.js",
+              "start": 664.6000000000058,
+              "requestStart": 673.3000000000175,
+              "responseStart": 713.4000000000233,
+              "end": 716,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 514.1000000000058,
+            "app-exec-end": 664.2000000000116,
+            "glue-exec": 719.9000000000233,
+            "wasm-compiled": 4304.400000000023
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        }
+      ]
+    },
+    "early": {
+      "summary": {
+        "moduleStart": 68.60000000000582,
+        "moduleEnd": 4324.200000000012,
+        "compiled": 4349,
+        "transferSize": 7280821,
+        "wasmRequests": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "page": "early.html",
+          "nav": {
+            "name": "early.html",
+            "start": 0,
+            "requestStart": 4.7000000000116415,
+            "responseStart": 44.80000000001746,
+            "end": 47.30000000001746
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 56.30000000001746,
+              "requestStart": 73.70000000001164,
+              "responseStart": 113.70000000001164,
+              "end": 474.1000000000058,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "module.wasm",
+              "start": 61.70000000001164,
+              "requestStart": 74.10000000000582,
+              "responseStart": 114.10000000000582,
+              "end": 4324.200000000012,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "glue.js",
+              "start": 635.9000000000233,
+              "requestStart": 644.6000000000058,
+              "responseStart": 686.2000000000116,
+              "end": 687.7000000000116,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 485.20000000001164,
+            "app-exec-end": 635.4000000000233,
+            "glue-exec": 689.7000000000116,
+            "wasm-compiled": 4349
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "early.html",
+          "nav": {
+            "name": "early.html",
+            "start": 0,
+            "requestStart": 6.100000000005821,
+            "responseStart": 46.19999999998254,
+            "end": 52.19999999998254
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 60.29999999998836,
+              "requestStart": 70.60000000000582,
+              "responseStart": 110.69999999998254,
+              "end": 460.19999999998254,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "module.wasm",
+              "start": 68.60000000000582,
+              "requestStart": 72.69999999998254,
+              "responseStart": 113.10000000000582,
+              "end": 4296.100000000006,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "glue.js",
+              "start": 621.6999999999825,
+              "requestStart": 623.6000000000058,
+              "responseStart": 663.7999999999884,
+              "end": 666.1000000000058,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 470.79999999998836,
+            "app-exec-end": 620.8999999999942,
+            "glue-exec": 668.2999999999884,
+            "wasm-compiled": 4325.100000000006
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "early.html",
+          "nav": {
+            "name": "early.html",
+            "start": 0,
+            "requestStart": 8.799999999988358,
+            "responseStart": 49.89999999999418,
+            "end": 54.29999999998836
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 61.19999999998254,
+              "requestStart": 71.69999999998254,
+              "responseStart": 111.79999999998836,
+              "end": 469.29999999998836,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "module.wasm",
+              "start": 65.89999999999418,
+              "requestStart": 71.89999999999418,
+              "responseStart": 112,
+              "end": 4281.399999999994,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "glue.js",
+              "start": 635.5,
+              "requestStart": 641.3999999999942,
+              "responseStart": 687.3999999999942,
+              "end": 691.1999999999825,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 484.8999999999942,
+            "app-exec-end": 635,
+            "glue-exec": 693.3999999999942,
+            "wasm-compiled": 4309.5
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "early.html",
+          "nav": {
+            "name": "early.html",
+            "start": 0,
+            "requestStart": 4.399999999994179,
+            "responseStart": 45.19999999998254,
+            "end": 48.39999999999418
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 58.69999999998254,
+              "requestStart": 73.79999999998836,
+              "responseStart": 113.79999999998836,
+              "end": 476.3999999999942,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "module.wasm",
+              "start": 69.69999999998254,
+              "requestStart": 73.89999999999418,
+              "responseStart": 114,
+              "end": 4426.5,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "glue.js",
+              "start": 644.1999999999825,
+              "requestStart": 648.3999999999942,
+              "responseStart": 688.5,
+              "end": 690.3999999999942,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 493.5999999999767,
+            "app-exec-end": 643.6999999999825,
+            "glue-exec": 692.7999999999884,
+            "wasm-compiled": 4449.099999999977
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        },
+        {
+          "page": "early.html",
+          "nav": {
+            "name": "early.html",
+            "start": 0,
+            "requestStart": 6.600000000005821,
+            "responseStart": 47,
+            "end": 53.89999999999418
+          },
+          "resources": [
+            {
+              "name": "app.js",
+              "start": 58.60000000000582,
+              "requestStart": 68.10000000000582,
+              "responseStart": 108.10000000000582,
+              "end": 465.70000000001164,
+              "transferSize": 408978,
+              "encodedBodySize": 408678,
+              "decodedBodySize": 408678
+            },
+            {
+              "name": "module.wasm",
+              "start": 71.29999999998836,
+              "requestStart": 71.89999999999418,
+              "responseStart": 111.89999999999418,
+              "end": 4363.899999999994,
+              "transferSize": 7280821,
+              "encodedBodySize": 7280521,
+              "decodedBodySize": 32232419
+            },
+            {
+              "name": "glue.js",
+              "start": 636.1000000000058,
+              "requestStart": 645,
+              "responseStart": 687.7000000000116,
+              "end": 689,
+              "transferSize": 629,
+              "encodedBodySize": 329,
+              "decodedBodySize": 329
+            }
+          ],
+          "marks": {
+            "app-exec-start": 485.3999999999942,
+            "app-exec-end": 635.6000000000058,
+            "glue-exec": 692.7999999999884,
+            "wasm-compiled": 4398.600000000006
+          },
+          "wasm": {
+            "requests": 1,
+            "fromCache": 0
+          }
+        }
+      ]
+    }
+  }
+}
