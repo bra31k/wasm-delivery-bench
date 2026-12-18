@@ -48,16 +48,15 @@ Compression, 32.23 MB raw:
 | Brotli 11 | 7.28 | 22.6% | 71.3 | 107 |
 | zstd 19 | 7.81 | 24.2% | 14.5 | 58 |
 
-Loading, ms from navigation start of the page with the module:
+Loading, ms from navigation start of the page with the module (18 Dec 2026, same machine):
 
 | Scenario | Request starts | Compiled | Over the network |
 |---|---|---|---|
-| No preload | 481 | 4025 | 7.28 MB |
-| Preload | 55 | 3798 | 7.28 MB |
-| Prefetch on a previous page | 478 | 717 | 0 |
-| Repeat visit | 467 | 652 | 0 |
-
-Separate run on 17 Dec, `SCENARIOS=late,preload,early`: request starts at 507 / 62 / 69 ms, compiled at 4614 / 4329 / 4349 ms (no preload / preload / early `fetch()`).
+| No preload | 476 | 4107 | 7.28 MB |
+| Preload | 55 | 3863 | 7.28 MB |
+| Early `fetch()` in `<head>` | 64 | 3905 | 7.28 MB |
+| Prefetch on a previous page | 489 | 751 | 0 |
+| Repeat visit | 467 | 669 | 0 |
 
 With preload there is one request for the module, not two. Prefetch helps only if it finishes before the user navigates: with a 3 s wait the module was downloaded again.
 
