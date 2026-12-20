@@ -37,7 +37,7 @@ late.html → app.js (~400 KB, ~150 ms of work) → import('./glue.js') → comp
 
 ## Results
 
-16 Dec 2026, cloud VM with 2 vCPUs, Node.js 22.23, headless Chromium 158.
+Cloud VM with 2 vCPUs, Node.js 22.23, headless Chromium 158.
 
 Compression, 32.23 MB raw (20 Dec 2026):
 
@@ -65,11 +65,11 @@ Loading, ms from navigation start of the page with the module (18 Dec 2026, same
 | Prefetch on a previous page | 489 | 751 | 0 |
 | Repeat visit | 467 | 669 | 0 |
 
-With preload there is one request for the module, not two. Prefetch helps only if it finishes before the user navigates: with a 3 s wait the module was downloaded again.
+With preload there is one request for the module, not two. For prefetch that doesn't finish in time, see `exp:prefetch` below.
 
 ## Experiments
 
-`npm run exp:code-cache` — does the V8 compiled-code cache work with different `Cache-Control` on the `.wasm`? Module: `sql.js@1.17.0` (its glue uses `instantiateStreaming`). Visit 1 runs a workload so hot functions reach TurboFan, then waits 8 s; visit 2 reloads in the same profile. A cache hit is the `v8.wasm.moduleCacheHit` trace event. 3 runs each:
+`npm run exp:code-cache` (3 runs each, 16 Dec 2026) — does the V8 compiled-code cache work with different `Cache-Control` on the `.wasm`? Module: `sql.js@1.17.0` (its glue uses `instantiateStreaming`). Visit 1 runs a workload so hot functions reach TurboFan, then waits 8 s; visit 2 reloads in the same profile. A cache hit is the `v8.wasm.moduleCacheHit` trace event. 
 
 | `.wasm` served with | Code cache hit on visit 2 |
 |---|---|
@@ -92,7 +92,7 @@ On this 0.69 MB module the hit doesn't change start-up time noticeably (lazy com
 
 With a matching preload on visit 2 there is no `v8.wasm.compileDigestForConsume` / `moduleCacheHit`: the code cache is written but not read. A preload without `crossorigin` doesn't match the `fetch()`, so the module goes through the HTTP cache as usual.
 
-`node experiments/preload-code-cache/workarounds.mjs` — starting the request early without a preload (same variant on both visits; `ONLY=<variant>` runs one):
+`npm run exp:preload-workarounds` — starting the request early without a preload (same variant on both visits; `ONLY=<variant>` runs one):
 
 | Variant | Code cache hit on visit 2 |
 |---|---|
@@ -101,7 +101,7 @@ With a matching preload on visit 2 there is no `v8.wasm.compileDigestForConsume`
 | `compileStreaming()` in `<head>`, Module instantiated later | 9 of 9 |
 | preload as an HTTP `Link` header | 1 of 12 |
 
-`node experiments/preload-code-cache/prefetch.mjs` — funnel page (3 s) → page with the module, twice in the same profile:
+`npm run exp:prefetch-code-cache` — funnel page (3 s) → page with the module, twice in the same profile:
 
 | Funnel page | Code cache hit on the second visit |
 |---|---|
@@ -121,7 +121,7 @@ An unfinished prefetch is cancelled on navigation and the downloaded part is not
 
 ## Limitations
 
-- Synthetic page; the module is compiled but not run, so the V8 code cache is not exercised.
+- Synthetic page. In `bench:load` the module is compiled but not run, so the V8 code cache is not exercised there; the code cache experiments use `sql.js` with a workload.
 - Network emulation adds fixed latency and limits throughput; it does not reproduce real long-distance TCP behaviour.
 - Chromium only.
 
