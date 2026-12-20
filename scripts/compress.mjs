@@ -9,7 +9,7 @@ const DECOMPRESS_RUNS = Number(process.env.DECOMPRESS_RUNS || 5);
 const codecs = [
   { label: 'gzip -6', compress: (b) => zlib.gzipSync(b, { level: 6 }), decompress: zlib.gunzipSync },
   { label: 'gzip -9', compress: (b) => zlib.gzipSync(b, { level: 9 }), decompress: zlib.gunzipSync },
-  ...[4, 6, 9, 11].map((q) => ({
+  ...[1, 4, 6, 9, 11].map((q) => ({
     label: `Brotli ${q}`,
     compress: (b) =>
       zlib.brotliCompressSync(b, {

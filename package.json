@@ -17,8 +17,7 @@
     "bench": "npm run prepare-site && npm run bench:sections && npm run bench:compress && npm run bench:load",
     "exp:code-cache": "node experiments/code-cache/run.mjs",
     "exp:preload-code-cache": "node experiments/preload-code-cache/run.mjs",
-    "exp:prefetch": "npm run prepare-site && node experiments/prefetch/run.mjs",
-    "bench:brotli-levels": "node scripts/brotli-levels.mjs"
+    "exp:prefetch": "npm run prepare-site && node experiments/prefetch/run.mjs"
   },
   "devDependencies": {
     "@ffmpeg/core": "0.12.10",
