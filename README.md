@@ -48,6 +48,16 @@ Compression, 32.23 MB raw:
 | Brotli 11 | 7.28 | 22.6% | 71.3 | 107 |
 | zstd 19 | 7.81 | 24.2% | 14.5 | 58 |
 
+Brotli levels on the ffmpeg module (`npm run bench:brotli-levels`, 20 Dec 2026):
+
+| Brotli level | Size | Compress | Decompress |
+|---|---|---|---|
+| 1 | 10.75 MB | 0.1 s | 101 ms |
+| 4 | 9.29 MB | 0.6 s | 94 ms |
+| 6 | 8.50 MB | 1.9 s | 81 ms |
+| 9 | 8.37 MB | 5.2 s | 86 ms |
+| 11 | 7.28 MB | 74.5 s | 106 ms |
+
 Loading, ms from navigation start of the page with the module (18 Dec 2026, same machine):
 
 | Scenario | Request starts | Compiled | Over the network |
