@@ -39,7 +39,7 @@ late.html → app.js (~400 KB, ~150 ms of work) → import('./glue.js') → comp
 
 16 Dec 2026, cloud VM with 2 vCPUs, Node.js 22.23, headless Chromium 158.
 
-Compression, 32.23 MB raw:
+Compression, 32.23 MB raw (20 Dec 2026):
 
 | Codec | Size, MB | % of raw | Compress, s | Decompress, ms |
 |---|---|---|---|---|
