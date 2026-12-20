@@ -69,7 +69,7 @@ With preload there is one request for the module, not two. For prefetch that doe
 
 ## Experiments
 
-`npm run exp:code-cache` (3 runs each, 16 Dec 2026) — does the V8 compiled-code cache work with different `Cache-Control` on the `.wasm`? Module: `sql.js@1.17.0` (its glue uses `instantiateStreaming`). Visit 1 runs a workload so hot functions reach TurboFan, then waits 8 s; visit 2 reloads in the same profile. A cache hit is the `v8.wasm.moduleCacheHit` trace event. 
+`npm run exp:code-cache` (3 runs each, 16 Dec 2026) — does the V8 compiled-code cache work with different `Cache-Control` on the `.wasm`? Module: `sql.js@1.17.0` (its glue uses `instantiateStreaming`). Visit 1 runs a workload so hot functions reach TurboFan, then waits 8 s; visit 2 reloads in the same profile. A cache hit is the `v8.wasm.moduleCacheHit` trace event.
 
 | `.wasm` served with | Code cache hit on visit 2 |
 |---|---|
